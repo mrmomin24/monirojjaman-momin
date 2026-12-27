@@ -449,6 +449,11 @@ dl dt{color:var(--tide);font-weight:700}
 .mgut{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 @media(min-width:1001px){.mgut{display:none}}
 @media(prefers-reduced-motion:reduce){.gi{animation:none}}
+
+body.solo section:not(.solo-on),body.solo footer:not(.solo-on),body.solo header#home:not(.solo-on){display:none}
+body.solo section.solo-on{padding-top:56px}
+.solo-back{display:inline-block;margin:0 0 22px;padding:8px 18px;border:1px solid var(--aqua);border-radius:999px;font-size:14px;color:inherit;text-decoration:none;opacity:.9}
+.solo-back:hover,.solo-back:focus-visible{background:rgba(126,230,218,.18);opacity:1;outline:none}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/700.css"></head><body><div id="prog" aria-hidden="true"></div>
 <dialog id="splash" aria-label="Welcome"><div class="card"><svg class="lightpath" viewBox="0 0 420 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lpg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5fd0e0" stop-opacity="0"/><stop offset=".3" stop-color="#7ee6da"/><stop offset=".55" stop-color="#eafdf9"/><stop offset=".75" stop-color="#c7b9ff"/><stop offset="1" stop-color="#7ee6da" stop-opacity="0"/></linearGradient></defs><path class="lp-track" d="M214 112 C292 142 336 214 270 262 S112 296 124 350 S232 370 292 396"/><path class="lp-strand" pathLength="1000" d="M226 124 C306 156 352 224 282 270 S126 306 138 356 S240 380 304 404"/><path class="lp-glow" pathLength="1000" d="M214 112 C292 142 336 214 270 262 S112 296 124 350 S232 370 292 396"/><path class="lp-run" pathLength="1000" d="M214 112 C292 142 336 214 270 262 S112 296 124 350 S232 370 292 396"/></svg><div class="shot"><img src="photos/formal.png" alt="Monirojjaman Momin"></div><h2>Monirojjaman Momin</h2><p>Welcome to my research portfolio.</p><button type="button" class="enter">Enter</button></div><button type="button" class="x" aria-label="Close">✕</button></dialog>
 <button id="menu" type="button" aria-controls="side" aria-expanded="false">☰ Menu</button>
@@ -628,7 +633,26 @@ const cnt=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)retur
 document.querySelectorAll('[data-count]').forEach(b=>cnt.observe(b));
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';}catch(e){b.textContent='Copy failed';}setTimeout(()=>b.textContent='Copy email',1800);});
 })();
-</script><script>
+</script><script>(function(){
+document.querySelectorAll('section[id],footer[id]').forEach(function(el){
+  var b=document.createElement('div');b.className='wrap';
+  b.innerHTML='<a class="solo-back" href="#home">Back to overview</a>';
+  var first=el.querySelector('.wrap')||el.firstChild;
+  el.insertBefore(b,first);
+});
+function route(){
+  var h=(location.hash||'#home').slice(1)||'home';
+  var t=document.getElementById(h);
+  if(!t||(t.tagName!=='SECTION'&&t.tagName!=='FOOTER'&&t.tagName!=='HEADER')){h='home';t=document.getElementById('home');}
+  document.body.classList.add('solo');
+  document.querySelectorAll('.solo-on').forEach(function(x){x.classList.remove('solo-on');});
+  t.classList.add('solo-on');t.classList.add('in');
+  document.querySelectorAll('#side a[href^="#"]').forEach(function(a){a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h);});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+})();</script><script>
 (function(){
 const sp=document.getElementById('splash'); if(!sp)return;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
