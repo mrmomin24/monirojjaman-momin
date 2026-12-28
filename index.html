@@ -639,7 +639,9 @@ document.querySelectorAll('section[id],footer[id]').forEach(function(el){
   b.innerHTML='<a class="solo-back" href="#home">Back to overview</a>';
   var first=el.querySelector('.wrap')||el.firstChild;
   el.insertBefore(b,first);
+  if(el.tagName==='SECTION'){var c=document.createElement('p');c.className='copy-line';c.textContent='© 2026 Monirojjaman Momin';el.appendChild(c);}
 });
+var hw=document.querySelector('header#home .wrap');if(hw){var hc=document.createElement('p');hc.className='copy-line';hc.textContent='© 2026 Monirojjaman Momin';hw.appendChild(hc);}
 function route(){
   var h=(location.hash||'#home').slice(1)||'home';
   var t=document.getElementById(h);
