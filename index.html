@@ -535,6 +535,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false);});
 const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)side.querySelectorAll('a:not(.subl)').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+x.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('header,section,footer').forEach(x=>spy.observe(x));
 const PHOTOS = [
+ {g:"k",src:"photos/cert_linux.jpg",caption:"Workshop certificate: Linux for Bioinformatics, CHIRAL Bangladesh, April 2025",y:30},
+ {g:"k",src:"photos/cert_nhrc.jpg",caption:"Certificate: Online Human Rights Orientation Session 2025, National Human Rights Commission, Bangladesh",y:50},
+ {g:"k",src:"photos/cert_sheltech.jpg",caption:"Internship letter: Sheltech Consultants (Pvt.) Ltd., November 2024 to April 2025",y:30},
  {g:"f",src:"photos/f1.jpg",caption:"Intertidal survey team on a rocky shore",y:50},
  {g:"f",src:"photos/f2.jpg",caption:"Collecting a specimen in the intertidal zone",y:35},
  {g:"f",src:"photos/f3.jpg",caption:"Sampling from the boat",y:12},
