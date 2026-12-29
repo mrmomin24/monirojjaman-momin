@@ -790,9 +790,20 @@ section h3.sub{background:color-mix(in srgb,var(--tide) 10%,var(--paper));border
  #side .side-menu,#side .hm-panel,#hm-panel{display:none!important}
  #side>ul{display:flex!important}
 }
+@media(min-width:861px) and (max-width:999px){
+ #side .brand-logo{display:none!important}
+}
+@media(min-width:1000px){
+ #side .brand-logo{display:block!important;width:190px;max-width:none}
+ #side .avatar{display:block!important}
+}
+@media(min-width:1000px) and (max-width:1099px){
+ #side .brand-logo{width:150px!important}
+ #side .avatar{width:36px!important;height:36px!important}
+ #side>ul>li>a{padding:0 5px;font-size:13px}
+}
 @media(min-width:861px) and (max-width:1199px){
- #side>ul>li>a{padding:0 8px;font-size:14px}
- #side .brand-logo{display:none}
+ #side>ul>li>a{padding:0 6px;font-size:13.5px}
 }
 
 .shark{position:absolute;left:0;right:0;width:auto;bottom:4%;height:60px;pointer-events:none;overflow:hidden}
