@@ -1140,7 +1140,81 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role=link]:focus-vis
 .ffv-body.big img{width:250%;max-width:none;cursor:zoom-out}
 @media(min-width:861px){.ffv-body.big img{width:1800px}}
 .ffv-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;flex:none;font-size:12px;color:#bfe9ee}
-</style></head><body><div id="prog" aria-hidden="true"></div>
+</style><style>
+/* 1 experience timeline */
+#experience ul.time{position:relative;padding-left:26px}
+#experience ul.time::before{content:"";position:absolute;left:7px;top:10px;bottom:18px;width:2px;background:linear-gradient(#12908c,#bfe0df)}
+#experience .time li{position:relative;overflow:visible}
+#experience .time li::before{content:""!important;display:block!important;position:absolute;left:-26px;top:22px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #12908c;box-sizing:border-box}
+#experience .time li.now::before{background:#12908c;box-shadow:0 0 0 5px rgba(18,144,140,.18)}
+#experience .time li.now{border-color:#86cbc6!important}
+#experience .when{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;color:#0c7f7b!important}
+.xp-len,.xp-now{padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:#e4f3f2;color:#0a5f6e}
+.xp-now{background:#0b5f73;color:#fff}
+/* 2 conferences: summary filter */
+.trf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px auto 22px;max-width:620px}
+.trf button{display:grid;gap:2px;justify-items:center;padding:12px 4px;border-radius:16px;border:1px solid #c3e0df;background:#fff;color:#0a4a5e;font:inherit;cursor:pointer}
+.trf b{font-size:22px;line-height:1.1}.trf span{font-size:11.5px;font-weight:600;line-height:1.25;text-align:center}
+.trf button[aria-pressed=true]{background:#0b5f73;border-color:#0b5f73;color:#fff;box-shadow:0 10px 20px rgba(6,48,74,.22)}
+#conferences [hidden]{display:none!important}
+/* 3 research overview and tags */
+.rov{margin:0 auto 22px;max-width:680px;padding:18px;border-radius:20px;background:linear-gradient(140deg,#06304a,#0c6a78);color:#eafcfa;text-align:left}
+.rov p{margin:0 0 12px!important;font-weight:700;color:#eafcfa;font-size:14.5px}
+.rov-bar{display:flex;gap:3px;height:10px;border-radius:99px;overflow:hidden}.rov-bar i{display:block}
+.rov-key{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rov-key span{display:grid;font-size:12px;line-height:1.35;color:#cfeeee}.rov-key b{font-size:22px;color:#fff}
+.rov-key span::before{content:"";width:18px;height:4px;border-radius:4px;background:var(--c);margin-bottom:4px}
+#research .works li{display:block!important;padding:16px 18px!important}
+#research .works li::before,#research .works li::after{display:none!important}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags i{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#e4f3f2;color:#0a5f6e}
+.tags i.st{background:#fff1d6;color:#7a4a06}.tags i.st.on{background:#dff3e6;color:#17663a}
+/* 4 awards */
+#awards ul.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+#awards .pc{padding:58px 18px 18px!important;border-radius:20px;overflow:hidden;background:#fff}
+#awards .pc::before{content:""!important;display:block!important;position:absolute;left:0;right:0;top:0;width:auto!important;height:44px!important;border-radius:0!important;border:0!important;background:linear-gradient(120deg,#06415a,#12908c)!important;transform:none!important}
+#awards .pc::after{content:"★";position:absolute;left:18px;top:24px;right:auto;bottom:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#ffd98a;color:#6b4300;font-size:19px;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.15);transform:none}
+#awards .pc>.pc-i,#research .works li>.ci{display:none!important}
+#awards .pc strong{margin-top:14px;font-size:17px;color:#0b2a3b}
+#g-a{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px}
+#g-a button{flex:0 0 82%;max-width:320px;scroll-snap-align:start}
+.swipe-hint{margin:12px 0 8px!important;font-size:12.5px;font-weight:700;color:#0c7f7b}
+/* 5 leadership */
+#leadership ul.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+#leadership .pc{display:grid!important;grid-template-columns:52px 1fr;align-items:center;gap:14px;padding:15px!important;border-radius:18px}
+#leadership .pc::before,#leadership .pc::after,#leadership .pc>svg{display:none!important}
+.mono{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#0b5f73,#12908c);color:#fff!important;font:700 15px Georgia,serif!important}
+.ld{display:grid;gap:3px;text-align:left}.ld b{font-size:15px;color:#0b2a3b}.ld small{font-size:13px;line-height:1.5;color:#4a6873}
+/* 6 certificates */
+#g-k{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:12px!important}
+#g-k button{background:#fff!important;border:1px solid #cfe5e5}
+#g-k img{aspect-ratio:1/1!important;object-fit:contain!important;background:#eef6f6;padding:10px;box-sizing:border-box}
+#g-k span{font-size:12px!important;line-height:1.4;padding:9px 10px!important;text-align:left}
+/* 7 and 8 photo mosaics */
+#events .gallery,#fieldwork .gallery{grid-template-columns:repeat(2,1fr)!important;gap:8px!important}
+#events .gallery button,#fieldwork .gallery button{display:block!important;position:relative;aspect-ratio:1/1!important;border-radius:16px}
+#events .gallery button:first-child,#fieldwork .gallery button:first-child{grid-column:1/-1;aspect-ratio:16/10!important}
+#events .gallery img,#fieldwork .gallery img{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+#events .gallery button::after,#fieldwork .gallery button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,rgba(3,26,42,.93));pointer-events:none}
+#events .gallery span:not(.yr),#fieldwork .gallery span{position:absolute!important;left:10px!important;right:10px!important;bottom:9px!important;top:auto!important;z-index:1;padding:0!important;background:none!important;color:#fff!important;font-size:11.5px!important;line-height:1.35;text-align:left;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yr{position:absolute!important;left:8px!important;top:8px!important;right:auto!important;bottom:auto!important;display:block!important;padding:3px 9px!important;border-radius:999px;background:rgba(255,255,255,.93)!important;color:#0a4a5e!important;font-size:11px!important;font-weight:800;z-index:1}
+@media(min-width:861px){#events .gallery,#fieldwork .gallery{grid-template-columns:repeat(4,1fr)!important}#events .gallery button:first-child,#fieldwork .gallery button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto!important}}
+/* 9 home explore */
+.xpl{position:relative;z-index:2;max-width:780px;margin:34px auto 0;text-align:left}
+.xpl h2{margin:0 0 14px!important;padding:0!important;background:none!important;text-align:center;font-size:21px!important;color:#eafcfa!important}
+.xpl-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.xpl a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:12px;border-radius:18px;overflow:hidden;color:#fff!important;text-decoration:none;border:1px solid rgba(126,230,218,.35);background-size:cover;background-position:center;isolation:isolate}
+.xpl a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(3,26,42,.08) 20%,rgba(3,26,42,.94))}
+.xpl a strong{font-size:15.5px}.xpl a small{font-size:12px;line-height:1.4;color:#cdeeee}
+.xpl a.wide{grid-column:1/-1;min-height:170px;background-position:center top}
+@media(min-width:861px){.xpl-g{grid-template-columns:repeat(4,1fr)}.xpl a{min-height:190px}.xpl a.wide{min-height:150px;background-position:center 8%}}
+/* 10 contact enquiry */
+.enq{width:min(100%,470px);margin:18px auto 0}.enq p{margin:0 0 10px!important;font-size:13px;font-weight:700;color:#9ff0e6}
+.enq div{display:grid;gap:8px}
+.enq a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 18px;border-radius:14px;background:rgba(126,230,218,.12);border:1px solid rgba(126,230,218,.45);color:#fff!important;text-decoration:none;font-weight:600;font-size:14.5px}
+.enq a::after{content:"→";color:#7ee6da}
+</style>
+</head><body><div id="prog" aria-hidden="true"></div>
 <dialog id="splash" aria-label="Welcome"><div class="card"><svg class="lightpath" viewBox="0 0 420 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lpg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5fd0e0" stop-opacity="0"/><stop offset=".3" stop-color="#7ee6da"/><stop offset=".55" stop-color="#eafdf9"/><stop offset=".75" stop-color="#c7b9ff"/><stop offset="1" stop-color="#7ee6da" stop-opacity="0"/></linearGradient></defs><path class="lp-track" d="M214 112 C292 142 336 214 270 262 S112 296 124 350 S232 370 292 396"/><path class="lp-strand" pathLength="1000" d="M226 124 C306 156 352 224 282 270 S126 306 138 356 S240 380 304 404"/><path class="lp-glow" pathLength="1000" d="M214 112 C292 142 336 214 270 262 S112 296 124 350 S232 370 292 396"/><path class="lp-run" pathLength="1000" d="M214 112 C292 142 336 214 270 262 S112 296 124 350 S232 370 292 396"/></svg><div class="shot"><img src="photos/formal.png" alt="Monirojjaman Momin"></div><h2>Monirojjaman Momin</h2><p>Welcome to my research portfolio.</p><button type="button" class="enter">Enter</button></div><button type="button" class="x" aria-label="Close">✕</button></dialog>
 <button id="menu" type="button" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span></span><span></span><span></span></button>
 <aside id="side"><img class="avatar" src="photos/avatar.jpg" alt=""><p class="who">Monirojjaman Momin</p><img class="brand-logo" src="photos/brand-logo.png" alt="Monirojjaman Momin, Fisheries Graduate, MSc Student, Research Collaborator" width="430" height="70"><ul><li><a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a></li><li class="grp"><a class="has-sub" href="#about" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>About</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><ul class="subnav"><li><a class="subl subl-all" href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Overview</span></a></li><li><a class="subl" href="#education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Education</span></a></li><li><a class="subl" href="#interests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg><span>Research interests</span></a></li></ul></li><li><a href="#research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9.5A2 2 0 0 0 6.8 21h10.4a2 2 0 0 0 1.8-2.5L14 9V3"/><path d="M8 15h8"/></svg><span>Research</span></a></li><li><a href="#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><span>Experience</span></a></li><li class="grp"><a class="has-sub" href="#fieldwork" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Fieldwork</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><ul class="subnav"><li><a class="subl subl-all" href="#fieldwork"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Overview</span></a></li><li><a class="subl" href="#fieldwork" data-f="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2"/><path d="M3 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2"/></svg><span>Sampling and collection</span></a></li><li><a class="subl" href="#fieldwork" data-f="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span>Questionnaire surveys</span></a></li><li><a class="subl" href="#fieldwork" data-f="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><span>Lab and institutional visits</span></a></li></ul></li><li class="grp"><a class="has-sub" href="#awards" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.2L7 21l5-2.6 5 2.6-1.5-6.8"/></svg><span>Achievements</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><ul class="subnav"><li><a class="subl" href="#awards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg><span>Awards and scholarships</span></a></li><li><a class="subl nest" href="#scholarships"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg><span>Vice-Chancellor’s Scholarship</span></a></li><li><a class="subl" href="#conferences"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Conferences and training</span></a></li><li><a class="subl" href="#leadership"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Leadership and volunteering</span></a></li><li><a class="subl" href="#certificates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21l4-3 4 3"/></svg><span>Certificates</span></a></li></ul></li><li><a href="#events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Events</span></a></li><li class="grp"><a class="has-sub" href="#writing" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.2-1L19 8.2a2.1 2.1 0 0 0-3-3L5.2 16z"/><path d="M14 7l3 3M13 20h7"/></svg><span>Articles</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><ul class="subnav"><li><a class="subl" href="#writing" data-w="facts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><span>Fish Facts</span></a></li><li><a class="subl" href="#writing" data-w="blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span>Blog</span></a></li><li><a class="subl" href="#writing" data-w="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Fisheries Diary</span></a></li></ul></li><li><a href="#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg><span>Skills</span></a></li><li><a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a></li></ul><button class="side-menu" type="button" aria-expanded="false" aria-controls="hm-panel"><span class="sm-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sm-t">Menu</span></button><div id="hm-panel" class="hm-panel" hidden></div></aside>
@@ -1502,4 +1576,47 @@ v.querySelector('.c').addEventListener('click',function(){v.close()});
 v.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
 v.addEventListener('close',function(){if(pushed){pushed=false;history.back();}});
 addEventListener('popstate',function(){if(v.open){pushed=false;v.close();}});
-})();</script></body></html>
+})();</script><script>(function(){
+function $$(q,r){return [].slice.call((r||document).querySelectorAll(q));}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;}
+/* 1 experience */
+var M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+$$('#experience .time li').forEach(function(li){var w=li.querySelector('.when');if(!w)return;var p=w.textContent.split('–').map(function(s){return s.trim();});if(p.length<2)return;
+ var now=p[1].toLowerCase()==='present',d=new Date(),e=now?[d.getFullYear(),d.getMonth()]:[+p[1].split(' ')[1],M[p[1].split(' ')[0]]],a=p[0].split(' '),s=[a[1]?+a[1]:e[0],M[a[0]]];
+ var n=(e[0]-s[0])*12+e[1]-s[1]+1;if(!(n>0))return;var y=Math.floor(n/12),m=n%12;
+ if(now){li.classList.add('now');w.appendChild(el('span','xp-now','Current'));}
+ w.appendChild(el('span','xp-len',(y?y+' yr'+(y>1?'s ':' '):'')+(m?m+' mo':'')));});
+/* 2 conferences */
+var hs=$$('#conferences h3.sub'),conf=hs[0]&&hs[0].parentNode;
+if(hs.length){var groups=hs.map(function(h){return [h,h.nextElementSibling];}),count=groups.map(function(g){return g[1].children.length;}),labels=['All','Presented','Conferences','Training'];
+ var bar=el('div','trf');bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter activities');
+ labels.forEach(function(l,i){var b=el('button','','<b>'+(i?count[i-1]:count.reduce(function(a,c){return a+c},0))+'</b><span>'+l+'</span>');b.type='button';b.setAttribute('aria-pressed',!i);
+  b.addEventListener('click',function(){$$('button',bar).forEach(function(x){x.setAttribute('aria-pressed',x===b)});groups.forEach(function(g,k){g[0].hidden=g[1].hidden=!!i&&k!==i-1;});});bar.appendChild(b);});
+ conf.insertBefore(bar,hs[0]);}
+/* 3 research */
+var tabs=document.querySelector('#research .tabs');
+if(tabs){var on=$$('#research [data-group=on] .works li'),rev=$$('#research [data-group=rev] .works li'),pub=1,t=pub+on.length+rev.length,data=[['Published',pub,'#ff8a6a'],['Under review',rev.length,'#ffd27a'],['Ongoing',on.length,'#7ee6da']];
+ var o=el('div','rov','<p>'+t+' research works at a glance</p><div class="rov-bar">'+data.map(function(x){return '<i style="flex:'+x[1]+';background:'+x[2]+'"></i>'}).join('')+'</div><div class="rov-key">'+data.map(function(x){return '<span style="--c:'+x[2]+'"><b>'+x[1]+'</b>'+x[0]+'</span>'}).join('')+'</div>');
+ tabs.parentNode.insertBefore(o,tabs);
+ var topics=[[/finfish|stocks/i,['Marine fisheries','Stock management']],[/hilsa/i,['Hilsa','Machine learning']],[/shrimp/i,['Aquaculture','Economics']],[/consumer/i,['Consumer study']],[/nanomaterial/i,['Environment','Nanomaterials']],[/microbial/i,['Pollution','Bioremediation']],[/toxicity/i,['Water quality','Health risk']],[/carbon/i,['Blue carbon','Remote sensing']]];
+ [[on,'Ongoing','st on'],[rev,'Under review','st']].forEach(function(g){g[0].forEach(function(li){var h='<i class="'+g[2]+'">'+g[1]+'</i>';topics.some(function(r){if(r[0].test(li.textContent)){r[1].forEach(function(x){h+='<i>'+x+'</i>'});return true;}});li.appendChild(el('div','tags',h));});});}
+/* 4 awards swipe hint */
+var ga=document.getElementById('g-a');if(ga)ga.parentNode.insertBefore(el('p','swipe-hint','Ceremony photos: swipe to see more'),ga);
+/* 5 leadership */
+$$('#leadership .pc').forEach(function(li){var txt=li.textContent.trim(),i=txt.indexOf(', ');if(i<0)return;var role=txt.slice(0,i),org=txt.slice(i+2),
+ key=org.replace(/\(.*?\)/g,'').replace(/ at Bangladesh.*$/,'').split(/\s+/).filter(function(w){return /^[A-Z]/.test(w)}).slice(0,2).map(function(w){return w[0]}).join('');
+ if(org.indexOf('YouthMappers')===0)key='YM';li.textContent='';li.appendChild(el('span','mono',key));var d=el('span','ld');d.appendChild(el('b')).textContent=role;d.appendChild(el('small')).textContent=org;li.appendChild(d);});
+/* 7 year chips on event photos */
+$$('#events .gallery button').forEach(function(b){var m=b.textContent.match(/20\d\d(?!–)/g);if(m)b.appendChild(el('span','yr',m[m.length-1]));});
+/* 9 home explore */
+var st=document.querySelector('#home .stats');
+if(st){var items=[['#writing','photos/facts/ff03_t.webp','Latest: Fish Facts #03','Shrimp and prawn of Bangladesh, in one poster','wide'],['#research','photos/c2.jpg','Research','Publication and current projects'],['#fieldwork','photos/c1.jpg','Fieldwork','Coast, survey and laboratory'],['#conferences','photos/e1.jpg','Conferences','Presentations and training'],['#events','photos/ecp_group.jpg','Events','Moments in photos']];
+ var x=el('nav','xpl','<h2>Explore my work</h2><div class="xpl-g">'+items.map(function(i){return '<a class="'+(i[4]||'')+'" href="'+i[0]+'" style="background-image:url('+i[1]+')"><strong>'+i[2]+'</strong><small>'+i[3]+'</small></a>'}).join('')+'</div>');
+ x.setAttribute('aria-label','Explore my work');st.parentNode.insertBefore(x,st.nextSibling);
+ x.querySelector('a').addEventListener('click',function(){var b=document.getElementById('wt-facts');if(b)b.click();});}
+/* 10 contact */
+var mails=document.querySelector('#contact .mails');
+if(mails){var to=mails.querySelector('a').getAttribute('href'),q=el('div','enq','<p>Write to me about</p><div>'+[['Research collaboration','Research collaboration enquiry'],['A graduate opportunity','Graduate opportunity'],['Fieldwork or data','Fieldwork enquiry']].map(function(a){return '<a href="'+to+'?subject='+encodeURIComponent(a[1])+'">'+a[0]+'</a>'}).join('')+'</div>');
+ mails.parentNode.insertBefore(q,mails);}
+})();</script>
+</body></html>
